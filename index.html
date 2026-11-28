@@ -427,6 +427,33 @@ button:disabled{opacity:.5!important;filter:grayscale(.35)}
   .bottom a{min-width:50px;padding:4px!important}
 }
 
+
+/* ZEXO mascot: block-built character art on raised home cards */
+.feature-art,.texture-art{position:relative;overflow:hidden}
+.feature-art{background:linear-gradient(115deg,#173e25 0%,#267c35 48%,#2c6936 100%)!important}
+.feature-art:before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 65% 50%,#ffffff10 0deg 12deg,transparent 12deg 24deg);opacity:.85}
+.voxel-mascot{position:absolute;image-rendering:pixelated;filter:drop-shadow(7px 8px 0 #080b09);pointer-events:none}
+.hero-mascot{width:190px;height:225px;right:9%;bottom:-12px;transform:scale(1.08)}
+.mascot-hair{position:absolute;left:25%;top:2%;width:54%;height:27%;background:#4b2418;box-shadow:0 -10px 0 #2b1713,12px -7px 0 #60321f,-12px 8px 0 #351a15,24px 10px 0 #351a15;z-index:4}
+.mascot-face{position:absolute;left:28%;top:17%;width:48%;height:28%;background:#e8b98e;box-shadow:0 0 0 7px #bd805b,10px 18px 0 -4px #dca47b;z-index:3}
+.mascot-face:before{content:"";position:absolute;left:10%;top:37%;width:17%;height:13%;background:#33251f;box-shadow:49px 0 #33251f}
+.mascot-goggles{position:absolute;left:17%;top:5%;width:29%;height:15%;background:#29c8f2;border:7px solid #172a39;box-shadow:56px 0 0 -7px #29c8f2,56px 0 0 0 #172a39,0 7px 0 #8eeaff,56px 7px 0 #8eeaff;z-index:6}
+.mascot-body{position:absolute;left:13%;top:45%;width:78%;height:58%;background:linear-gradient(90deg,#342b27 0 25%,#e8d9b8 25% 65%,#332b28 65%);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);border-top:8px solid #2b211d}
+.mascot-scarf{position:absolute;left:29%;top:42%;width:48%;height:19%;background:#382c28;z-index:5;box-shadow:0 8px 0 #211b19}
+.art-spark{position:absolute;width:22px;height:22px;background:#9cf27a;box-shadow:0 0 0 7px #9cf27a35;transform:rotate(45deg)}
+.spark-one{left:12%;top:24%}.spark-two{left:48%;top:68%;width:12px;height:12px}
+.texture-art{display:block;min-height:116px}
+.texture-art .mini-mascot{width:105px;height:124px;left:50%;bottom:-7px;transform:translateX(-50%) scale(.85)}
+.texture-art.nether{background:linear-gradient(135deg,#5b160f,#d84322 55%,#251016)}
+.texture-art.frost{background:linear-gradient(135deg,#194d86,#6ac7f4 55%,#18304d)}
+.texture-art.sand{background:linear-gradient(135deg,#85501f,#e8b85b 55%,#4d351e)}
+.texture-art.meadow{background:linear-gradient(135deg,#174c26,#63b84b 55%,#183d25)}
+.red-mascot .mascot-body{background:linear-gradient(90deg,#25212a 0 25%,#9d2025 25% 65%,#25212a 65%)}
+.frost-mascot .mascot-body{background:linear-gradient(90deg,#e7edf2 0 25%,#8ec9ed 25% 65%,#e7edf2 65%)}
+.sand-mascot .mascot-body{background:linear-gradient(90deg,#483222 0 25%,#d9a85c 25% 65%,#483222 65%)}
+.meadow-mascot .mascot-body{background:linear-gradient(90deg,#173b22 0 25%,#50a43b 25% 65%,#173b22 65%)}
+@media(max-width:700px){.hero-mascot{width:145px;height:175px;right:2%;bottom:-9px;transform:scale(1)}.feature-info{position:relative;z-index:3}.texture-art{min-height:100px}.texture-art .mini-mascot{transform:translateX(-50%) scale(.7);transform-origin:bottom center}}
+
 </style>
 </head>
 <body>
@@ -434,14 +461,14 @@ button:disabled{opacity:.5!important;filter:grayscale(.35)}
 <main class="app">
 <section class="page" id="home">
 <div class="sectionhead"><div><div class="eyebrow">ZEXO TEXTURE LIBRARY</div><h2>Texture Packs</h2></div><span class="results">BEDROCK</span></div>
-<div class="feature-pack"><div class="feature-art"></div><div class="feature-info"><div class="eyebrow">FEATURED TEXTURE PACK</div><h1>Pixel Meadow 32x</h1><p>A clean block-style look for your next Bedrock world.</p><div class="feature-meta"><span class="tag">32x</span><span class="muted">Texture pack · Bedrock</span></div><button class="btn" onclick="showPage('catalog')">VIEW PACKS</button></div></div>
+<div class="feature-pack"><div class="feature-art"><div class="voxel-mascot hero-mascot" aria-label="ZEXO Minecraft mascot"><span class="mascot-hair"></span><span class="mascot-face"></span><span class="mascot-goggles"></span><span class="mascot-body"></span><span class="mascot-scarf"></span></div><span class="art-spark spark-one"></span><span class="art-spark spark-two"></span></div><div class="feature-info"><div class="eyebrow">FEATURED TEXTURE PACK</div><h1>Pixel Meadow 32x</h1><p>A clean block-style look for your next Bedrock world.</p><div class="feature-meta"><span class="tag">32x</span><span class="muted">Texture pack · Bedrock</span></div><button class="btn" onclick="showPage('catalog')">VIEW PACKS</button></div></div>
 <div class="filters texture-filters"><button class="chip active" data-texture="All">All</button><button class="chip" data-texture="16x">16x</button><button class="chip" data-texture="32x">32x</button><button class="chip" data-texture="64x">64x</button><button class="chip" data-texture="Realistic">Realistic</button></div>
 <div class="sectionhead"><div><div class="eyebrow">EXPLORE THE LIBRARY</div><h2>Latest Texture Packs</h2></div><span class="results">NEWEST</span></div>
 <div class="texture-grid">
-<article class="texture-card"><div class="texture-art nether"></div><div class="texture-info"><h3>Nether Ember</h3><p>Warm Nether blocks and deep red tones</p><span class="tag">16x / 32x</span></div></article>
-<article class="texture-card"><div class="texture-art frost"></div><div class="texture-info"><h3>Frost Peak</h3><p>Cool blue surfaces and icy details</p><span class="tag">32x</span></div></article>
-<article class="texture-card"><div class="texture-art sand"></div><div class="texture-info"><h3>Sand Dunes</h3><p>Soft desert palette for survival builds</p><span class="tag">16x</span></div></article>
-<article class="texture-card"><div class="texture-art meadow"></div><div class="texture-info"><h3>Pixel Meadow</h3><p>Fresh green blocks and natural textures</p><span class="tag">32x</span></div></article>
+<article class="texture-card"><div class="texture-art nether"><div class="voxel-mascot mini-mascot red-mascot"><span class="mascot-hair"></span><span class="mascot-face"></span><span class="mascot-goggles"></span><span class="mascot-body"></span><span class="mascot-scarf"></span></div></div><div class="texture-info"><h3>Nether Ember</h3><p>Warm Nether blocks and deep red tones</p><span class="tag">16x / 32x</span></div></article>
+<article class="texture-card"><div class="texture-art frost"><div class="voxel-mascot mini-mascot frost-mascot"><span class="mascot-hair"></span><span class="mascot-face"></span><span class="mascot-goggles"></span><span class="mascot-body"></span><span class="mascot-scarf"></span></div></div><div class="texture-info"><h3>Frost Peak</h3><p>Cool blue surfaces and icy details</p><span class="tag">32x</span></div></article>
+<article class="texture-card"><div class="texture-art sand"><div class="voxel-mascot mini-mascot sand-mascot"><span class="mascot-hair"></span><span class="mascot-face"></span><span class="mascot-goggles"></span><span class="mascot-body"></span><span class="mascot-scarf"></span></div></div><div class="texture-info"><h3>Sand Dunes</h3><p>Soft desert palette for survival builds</p><span class="tag">16x</span></div></article>
+<article class="texture-card"><div class="texture-art meadow"><div class="voxel-mascot mini-mascot meadow-mascot"><span class="mascot-hair"></span><span class="mascot-face"></span><span class="mascot-goggles"></span><span class="mascot-body"></span><span class="mascot-scarf"></span></div></div><div class="texture-info"><h3>Pixel Meadow</h3><p>Fresh green blocks and natural textures</p><span class="tag">32x</span></div></article>
 </div>
 <p class="muted">Preview texture pack cards. Verified pack files will appear when uploaded and published.</p>
 </section><section class="page" id="catalog" hidden>
