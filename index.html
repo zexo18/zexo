@@ -59,6 +59,49 @@ h1,h2,.sectionhead h2{font-family:'Space Grotesk',sans-serif}
 .footer{border-color:#222}
 @media(min-width:760px){.app{max-width:1180px}}
 @media(max-width:700px){.top{height:58px}.hero-copy{padding:17px}.quick{min-height:98px}.bottom a span{font-size:22px}}
+
+/* ZEXO reference-design refinement */
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#0e0e0e;--panel:#1d1d1d;--panel2:#252525;--line:#2c2c2c;--green:#5ddb3c;--lime:#a5f48a;--muted:#a6a6a6;--white:#fff;--shadow:inset 0 -4px 0 #090909,inset 0 0 0 2px #2b2b2b}
+body{background:#0e0e0e;font-family:'Space Grotesk',sans-serif}
+.app{max-width:1180px}
+.top{background:#0a0a0a;border-bottom:2px solid #222;height:66px}
+.brand{font-family:'Silkscreen',monospace;font-size:22px;letter-spacing:2px}
+.brandmark{background:transparent;color:transparent;box-shadow:none;font-size:0;width:auto}
+.brandmark:before{content:'ZE';font-size:22px;color:#fff;font-family:'Silkscreen',monospace}
+.brandmark:after{content:'XO';font-size:22px;color:#5ddb3c;font-family:'Silkscreen',monospace}
+.brand{gap:0}
+.topright:before{content:'[BALANCE] COINS';font:11px 'Silkscreen',monospace;color:#5ddb3c;background:#1d1d1d;box-shadow:inset 0 0 0 2px #2c2c2c;padding:9px 10px}
+.btn{font-family:'Silkscreen',monospace;font-size:10px;background:#5ddb3c;color:#0b1a07;box-shadow:inset 0 -4px 0 #2f8f1a,inset 0 3px 0 #a5f48a;border:0;border-radius:0;min-height:44px}
+.btn:hover{background:#75e65a;transform:translateY(-1px);box-shadow:inset 0 -4px 0 #2f8f1a,inset 0 3px 0 #a5f48a}
+.btn.ghost{background:#1d1d1d;color:#ddd;box-shadow:inset 0 0 0 2px #2c2c2c}
+.hero-copy,.hero-art,.quick,.server,.promo,.contentcard,.skinpanel,.preview,.moretile,.empty{border-radius:0;box-shadow:var(--shadow);border:0}
+.hero-copy,.contentcard,.skinpanel,.server,.promo,.preview{background:#1d1d1d}
+.hero-art{background:repeating-conic-gradient(#2f8f1a 0 25%,#1f6312 0 50%) 0 0/20px 20px;box-shadow:inset 0 0 0 2px #2b2b2b}
+.hero-art:before{border:2px dashed #a5f48a66}
+.hero-art .stamp{font-family:'Silkscreen',monospace;color:#fff;text-shadow:3px 3px #1f6312}
+.eyebrow{font-family:'Silkscreen',monospace;color:#5ddb3c;letter-spacing:1px;font-size:9px}
+.sectionhead h2{font-size:18px}
+.quick{box-shadow:var(--shadow)}
+.quick.shop,.quick.skin,.quick.friends,.quick.mods{background:#1d1d1d;color:#fff}
+.quick small{color:#a6a6a6}
+.server{box-shadow:var(--shadow)}
+.promo{background:#1d1d1d;box-shadow:var(--shadow)}
+.contentcard{box-shadow:var(--shadow)}
+.tag{font-family:'Silkscreen',monospace;background:#263d20;color:#a5f48a}
+.tab,.chip,.select{border-radius:0;background:#1d1d1d;box-shadow:inset 0 0 0 2px #2c2c2c;border:0;color:#cfcfcf;min-height:44px}
+.tab{font-family:'Silkscreen',monospace;font-size:9px}
+.tab.active,.chip.active{background:#5ddb3c;color:#0b1a07;box-shadow:inset 0 -3px 0 #2f8f1a}
+.search{border-radius:0;background:#1d1d1d;box-shadow:inset 0 0 0 2px #333;border:0;min-height:44px}
+.bottom{background:#0a0a0a;border-top:2px solid #222}
+.bottom a{font-family:'Space Grotesk',sans-serif;font-weight:600;min-height:44px}
+.bottom a.active{color:#5ddb3c}
+.preview{background:repeating-conic-gradient(#1d1d1d 0 25%,#222 0 50%) 0 0/16px 16px}
+.skinpanel{box-shadow:var(--shadow)}
+.moretile{box-shadow:inset 0 -5px 0 rgba(0,0,0,.3),inset 0 3px 0 rgba(255,255,255,.15)}
+.footer{border-color:#222}
+@media(max-width:700px){.app{padding-left:16px;padding-right:16px}.top{height:62px}.topright{gap:7px}.topright:before{font-size:8px;padding:8px 7px}.online{display:none}.hero-copy{padding:17px}.quick{min-height:98px}.bottom{padding-bottom:calc(8px + env(safe-area-inset-bottom))}.bottom a span{font-size:22px}}
+
 </style>
 </head>
 <body>
