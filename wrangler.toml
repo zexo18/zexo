@@ -1,0 +1,17 @@
+name = "zexo"
+main = "src/worker.js"
+compatibility_date = "2026-11-28"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "zexo-db"
+database_id = "59b3220b-370e-4118-8b6e-dd8de6a5ca4b"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "zexo-files"
