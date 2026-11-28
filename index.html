@@ -101,31 +101,96 @@ body{background:#0e0e0e;font-family:'Space Grotesk',sans-serif}
 .footer{border-color:#222}
 @media(max-width:700px){.app{padding-left:16px;padding-right:16px}.top{height:62px}.topright{gap:7px}.topright:before{font-size:8px;padding:8px 7px}.online{display:none}.hero-copy{padding:17px}.quick{min-height:98px}.bottom{padding-bottom:calc(8px + env(safe-area-inset-bottom))}.bottom a span{font-size:22px}}
 
+
+/* Minecraft launcher-inspired visual system: image-led cards, pixel edges, no emoji UI */
+:root{--bg:#101214;--panel:#1b1e20;--panel2:#24292b;--line:#343a3d;--green:#62d84e;--lime:#8df078;--muted:#aeb5b1;--white:#f4f6f2}
+body{background:#101214;color:var(--white);font-family:Arial,system-ui,sans-serif}
+.top{height:58px;background:#111416;border-bottom:1px solid #303638}
+.brand{font-family:Arial,sans-serif;font-weight:900;letter-spacing:1px}
+.brandmark{background:#62d84e;color:#101810;box-shadow:3px 3px #316f2b;border-radius:0}
+.btn{background:#62d84e;color:#10200c;border:1px solid #8df078;border-radius:2px;box-shadow:0 3px 0 #347b2a;font-family:Arial,sans-serif;font-size:12px;font-weight:800;letter-spacing:.2px}
+.btn.ghost{background:#252a2c;color:#e7ece7;border:1px solid #41494b;box-shadow:0 3px 0 #101314}
+.hero{gap:8px}
+.hero-copy{background:#1b1e20;border:1px solid #353c3e;padding:18px}
+.hero h1{font-size:clamp(29px,5vw,42px);letter-spacing:-1px}
+.hero h1 span{color:#72e65b}
+.hero-art{min-height:180px;background:linear-gradient(180deg,#477c38 0%,#315d2c 48%,#252c23 49%,#1b211b 100%);border:1px solid #4c6e42}
+.hero-art:before{inset:0;border:0;background:linear-gradient(90deg,transparent 49%,#ffffff0b 50%),linear-gradient(0deg,transparent 49%,#ffffff0b 50%);background-size:24px 24px}
+.hero-art .stamp{font-family:Arial,sans-serif;font-size:24px;letter-spacing:1px;text-shadow:2px 3px #172b15}
+.pick{display:grid;place-items:center;width:90px;height:90px;background:#202723;border:5px solid #6e9a56;box-shadow:5px 5px 0 #131814}
+.pixel-pick{width:52px;height:52px;display:block;background:linear-gradient(135deg,transparent 0 36%,#9aaba5 36% 47%,#65452b 47% 59%,transparent 59%),linear-gradient(45deg,transparent 0 42%,#6c492d 42% 57%,transparent 57%);image-rendering:pixelated}
+.eyebrow{font-family:Arial,sans-serif;letter-spacing:1.1px;font-size:10px;color:#8de879}
+.sectionhead h2{font-size:19px}
+.quickgrid{gap:8px}
+.quick{background:#202527!important;border:1px solid #3b4545;box-shadow:0 3px 0 #0a0c0d;min-height:108px;padding:12px}
+.quick strong{font-size:14px}
+.quick small{color:#b5beb8}
+.mc-icon{display:block;width:34px;height:30px;position:relative;image-rendering:pixelated}
+.mc-icon:before,.mc-icon:after{content:"";position:absolute;display:block}
+.icon-shop:before{left:4px;top:7px;width:22px;height:14px;border:4px solid #79d95e;border-top:0;transform:skew(-8deg)}
+.icon-shop:after{left:6px;top:23px;width:5px;height:5px;background:#d4e3d1;box-shadow:16px 0 #d4e3d1}
+.icon-skin:before{left:9px;top:1px;width:15px;height:15px;background:#c58b55;box-shadow:0 0 0 3px #29342c}
+.icon-skin:after{left:5px;top:18px;width:24px;height:12px;background:#5c9a58;border:2px solid #a5d18c}
+.icon-players:before{left:2px;top:4px;width:12px;height:12px;background:#d09a67;box-shadow:15px 0 #c58b55}
+.icon-players:after{left:0;top:18px;width:14px;height:11px;background:#6aa5d7;box-shadow:15px 0 #5d9a58}
+.icon-mods:before{left:5px;top:4px;width:23px;height:23px;background:#6fcf52;border:4px solid #315e2a;box-shadow:inset 0 0 0 3px #a3ed8a}
+.serverlist{grid-template-columns:1fr;gap:7px}
+.server{background:#1b2021;border:1px solid #353d3f;padding:9px}
+.servericon{width:42px;height:42px;background:#29332d;border:1px solid #46554a}
+.pixel-sun,.pixel-portal,.pixel-block,.pixel-cube,.pixel-leaf,.pixel-wand,.pixel-mob{display:block;width:25px;height:25px;image-rendering:pixelated}
+.pixel-sun{background:#e5c94b;box-shadow:0 -5px #a98535,0 5px #a98535,5px 0 #a98535,-5px 0 #a98535}
+.pixel-portal{background:#6b55bd;border:5px solid #3b2b73;box-shadow:inset 0 0 0 3px #b08bff}
+.pixel-block{background:linear-gradient(135deg,#74a94b 0 35%,#805d3e 36% 100%);border:3px solid #344b2c}
+.promo{background:#202728;border:1px solid #3c4847}
+.promoart{background:linear-gradient(135deg,#426f34,#253d26);border:1px solid #526e44}
+.pixel-cube{background:linear-gradient(135deg,#78b54d 0 33%,#7d5836 34% 67%,#4b7a36 68%);border:3px solid #283d27;box-shadow:3px 3px #172117}
+.cards,.catalogcards{gap:9px}
+.contentcard{background:#1d2223;border:1px solid #364042;padding:9px}
+.cover{background:#2b3930;border:1px solid #425648}
+.pixel-leaf{background:#5a9c45;transform:rotate(45deg);box-shadow:8px -7px #78b85a,-7px 7px #3e7839}
+.pixel-wand{height:27px;width:6px;background:#d9c6ff;transform:rotate(35deg);box-shadow:0 -8px #9a7bda,0 8px #9a7bda}
+.pixel-mob{background:#6e9c54;border:4px solid #385b31;box-shadow:0 7px #b7a17a}
+.tag{background:#2e4b2b;color:#b5f6a3}
+.tabs{gap:5px}
+.tab,.chip,.select{background:#242a2b;border:1px solid #414a4c;border-radius:2px;box-shadow:none}
+.tab.active,.chip.active{background:#62d84e;color:#10200c;border-color:#8df078;box-shadow:0 2px 0 #347b2a}
+.search{background:#171b1c;border:1px solid #3a4446;border-radius:2px}
+.preview{background:linear-gradient(180deg,#26362c,#1b2220);border:1px solid #3c4940}
+.skinpanel{background:#1c2221;border:1px solid #3b4641}
+.skinitem{background:#26312a;border:1px solid #425447}
+.moregrid{gap:7px}
+.moretile{background:#202728!important;border:1px solid #3d4848;box-shadow:0 3px 0 #0b0e0f;min-height:85px}
+.moretile span{font-size:0;height:28px}
+.moretile span:before{content:"";display:block;width:25px;height:25px;background:#68b94e;border:3px solid #365d31}
+.bottom{background:#111516;border-top:1px solid #374141}
+.bottom a.active{color:#7ce765}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero-art{min-height:126px}.hero-art .pick{width:68px;height:68px}.hero-art .stamp{font-size:20px}.serverlist{grid-template-columns:1fr}.quick{min-height:94px}.bottom{background:#111516}}
+
 </style>
 </head>
 <body>
 <header class="top app"><a class="brand" href="#home" onclick="showPage('home');return false"><span class="brandmark">Z</span>ZEXO</a><div class="topright"><span class="online">Bedrock community</span><button class="btn" onclick="showPage('catalog')">Explore</button></div></header>
 <main class="app">
 <section class="page" id="home">
-<div class="hero"><div class="hero-copy"><div class="eyebrow">✦ MINECRAFT BEDROCK HUB</div><h1>Your world.<br><span>Your rules.</span></h1><p>Find add-ons, worlds, skins and new friends. Everything for your next Bedrock adventure.</p><button class="btn" onclick="showPage('catalog')">▶ Explore ZEXO</button></div><div class="hero-art"><div class="pick">⛏️</div><div class="stamp">ZEXO<br>UNIVERSE</div></div></div>
+<div class="hero"><div class="hero-copy"><div class="eyebrow">✦ MINECRAFT BEDROCK HUB</div><h1>Your world.<br><span>Your rules.</span></h1><p>Find add-ons, worlds, skins and new friends. Everything for your next Bedrock adventure.</p><button class="btn" onclick="showPage('catalog')">▶ Explore ZEXO</button></div><div class="hero-art"><div class="pick" aria-hidden="true"><span class="pixel-pick"></span></div><div class="stamp">ZEXO<br>UNIVERSE</div></div></div>
 <section class="section"><div class="sectionhead"><div><div class="eyebrow">QUICK ACCESS</div><h2>My space</h2></div></div><div class="quickgrid">
-<button class="quick shop" onclick="showPage('shop')"><span class="emoji">🛒</span><span><strong>Shop</strong><br><small>Discover creator packs</small></span></button>
-<button class="quick skin" onclick="showPage('skins')"><span class="emoji">🧑‍🎤</span><span><strong>My skin</strong><br><small>Customize your character</small></span></button>
-<button class="quick friends" onclick="showPage('servers')"><span class="emoji">🧑‍🤝‍🧑</span><span><strong>Play with friends</strong><br><small>Find a place to play</small></span></button>
-<button class="quick mods" onclick="showPage('catalog')"><span class="emoji">🧩</span><span><strong>Mods catalog</strong><br><small>Browse Bedrock content</small></span></button>
+<button class="quick shop" onclick="showPage('shop')"><span class="mc-icon icon-shop" aria-hidden="true"></span><span><strong>Shop</strong><br><small>Discover creator packs</small></span></button>
+<button class="quick skin" onclick="showPage('skins')"><span class="mc-icon icon-skin" aria-hidden="true"></span><span><strong>My skin</strong><br><small>Customize your character</small></span></button>
+<button class="quick friends" onclick="showPage('servers')"><span class="mc-icon icon-players" aria-hidden="true"></span><span><strong>Play with friends</strong><br><small>Find a place to play</small></span></button>
+<button class="quick mods" onclick="showPage('catalog')"><span class="mc-icon icon-mods" aria-hidden="true"></span><span><strong>Mods catalog</strong><br><small>Browse Bedrock content</small></span></button>
 </div></section>
 <section class="section" id="server-preview"><div class="sectionhead"><div><div class="eyebrow">MULTIPLAYER</div><h2>Where to play</h2></div><button class="btn ghost small" onclick="showPage('servers')">All servers ›</button></div><div class="serverlist">
-<div class="server"><div class="servericon">🌞</div><div><strong>Best Network</strong><small>Featured · Bedrock</small></div><button class="btn small" onclick="showPage('servers')">Play</button></div>
-<div class="server"><div class="servericon">🌌</div><div><strong>Survival Realm</strong><small>Community · Survival</small></div><button class="btn small" onclick="showPage('servers')">Play</button></div>
-<div class="server"><div class="servericon">🧱</div><div><strong>Creative Hub</strong><small>Build · Bedrock</small></div><button class="btn small" onclick="showPage('servers')">Play</button></div>
+<div class="server"><div class="servericon"><span class="pixel-sun"></span></div><div><strong>Best Network</strong><small>Featured · Bedrock</small></div><button class="btn small" onclick="showPage('servers')">Play</button></div>
+<div class="server"><div class="servericon"><span class="pixel-portal"></span></div><div><strong>Survival Realm</strong><small>Community · Survival</small></div><button class="btn small" onclick="showPage('servers')">Play</button></div>
+<div class="server"><div class="servericon"><span class="pixel-block"></span></div><div><strong>Creative Hub</strong><small>Build · Bedrock</small></div><button class="btn small" onclick="showPage('servers')">Play</button></div>
 </div><p class="muted">Server cards are examples until verified server addresses are added.</p></section>
-<section class="section"><div class="promo"><div class="promoart">🎃</div><div><strong>✦ ZEXO FEATURED</strong><br><b>Community spotlight</b><p>Explore hand-picked Bedrock creations.</p></div><button class="btn" onclick="showPage('catalog')">Explore ›</button></div></section>
+<section class="section"><div class="promo"><div class="promoart" aria-hidden="true"><span class="pixel-cube"></span></div><div><strong>✦ ZEXO FEATURED</strong><br><b>Community spotlight</b><p>Explore hand-picked Bedrock creations.</p></div><button class="btn" onclick="showPage('catalog')">Explore ›</button></div></section>
 <section class="section"><div class="sectionhead"><div><div class="eyebrow">PICKED FOR YOU</div><h2>Recommended</h2></div><button class="btn ghost small" onclick="showPage('catalog')">All ›</button></div><div class="cards">
-<article class="contentcard"><div class="cover">🌿</div><div><h3>Nature Plus</h3><p>A sample add-on entry for exploration.</p><div class="meta">Bedrock · Sample listing</div><div class="actions"><span class="tag">FEATURED</span><button class="btn small" onclick="showPage('catalog')">View ›</button></div></div></article>
-<article class="contentcard"><div class="cover">🪄</div><div><h3>Adventure Tools</h3><p>A sample community add-on entry.</p><div class="meta">Bedrock · Sample listing</div><div class="actions"><span class="tag">COMMUNITY</span><button class="btn small" onclick="showPage('catalog')">View ›</button></div></div></article>
+<article class="contentcard"><div class="cover"><span class="pixel-leaf"></span></div><div><h3>Nature Plus</h3><p>A sample add-on entry for exploration.</p><div class="meta">Bedrock · Sample listing</div><div class="actions"><span class="tag">FEATURED</span><button class="btn small" onclick="showPage('catalog')">View ›</button></div></div></article>
+<article class="contentcard"><div class="cover"><span class="pixel-wand"></span></div><div><h3>Adventure Tools</h3><p>A sample community add-on entry.</p><div class="meta">Bedrock · Sample listing</div><div class="actions"><span class="tag">COMMUNITY</span><button class="btn small" onclick="showPage('catalog')">View ›</button></div></div></article>
 </div></section>
 <section class="section"><div class="sectionhead"><div><div class="eyebrow">DISCOVER MORE</div><h2>Mods & worlds</h2></div><button class="btn ghost small" onclick="showPage('catalog')">Browse ›</button></div><div class="cards">
-<article class="contentcard"><div class="cover">🧟</div><div><h3>Survival Expansion</h3><p>Explore a sample survival content card.</p><div class="meta">Mods · Sample</div><div class="actions"><button class="btn small" onclick="showPage('catalog')">See details</button></div></div></article>
+<article class="contentcard"><div class="cover"><span class="pixel-mob"></span></div><div><h3>Survival Expansion</h3><p>Explore a sample survival content card.</p><div class="meta">Mods · Sample</div><div class="actions"><button class="btn small" onclick="showPage('catalog')">See details</button></div></div></article>
 <article class="contentcard"><div class="cover">🏰</div><div><h3>Castle World</h3><p>A sample world listing for builders.</p><div class="meta">Worlds · Sample</div><div class="actions"><button class="btn small" onclick="showPage('catalog')">See details</button></div></div></article>
 </div></section>
 </section>
@@ -140,7 +205,7 @@ body{background:#0e0e0e;font-family:'Space Grotesk',sans-serif}
 <article class="contentcard item" data-kind="Mods" data-name="nature plus" data-source="ZEXO" data-version="1.21" data-category="Adventure"><div class="cover">🌲</div><div><h3>Nature Plus</h3><p>Explore a nature-inspired sample add-on.</p><div class="meta">Bedrock · 1.21 · ZEXO</div><div class="actions"><span class="tag">ADVENTURE</span><button class="btn small" onclick="detail('Nature Plus')">Details</button></div></div></article>
 <article class="contentcard item" data-kind="Mods" data-name="just enough items jei" data-source="Modrinth" data-version="1.21" data-category="Utility"><div class="cover">📘</div><div><h3>Just Enough Items</h3><p>Sample utility catalog entry.</p><div class="meta">Bedrock · 1.21 · Modrinth</div><div class="actions"><span class="tag">UTILITY</span><button class="btn small" onclick="detail('Just Enough Items')">Details</button></div></div></article>
 <article class="contentcard item" data-kind="Mods" data-name="placebo library" data-source="CurseForge" data-version="1.20" data-category="Utility"><div class="cover">🌳</div><div><h3>Placebo</h3><p>Sample library entry. Check compatibility first.</p><div class="meta">Bedrock · 1.20 · CurseForge</div><div class="actions"><span class="tag">LIBRARY</span><button class="btn small" onclick="detail('Placebo')">Details</button></div></div></article>
-<article class="contentcard item" data-kind="Mods" data-name="survival expansion" data-source="ZEXO" data-version="1.20" data-category="Survival"><div class="cover">🧟</div><div><h3>Survival Expansion</h3><p>Sample survival gameplay add-on.</p><div class="meta">Bedrock · 1.20 · ZEXO</div><div class="actions"><span class="tag">SURVIVAL</span><button class="btn small" onclick="detail('Survival Expansion')">Details</button></div></div></article>
+<article class="contentcard item" data-kind="Mods" data-name="survival expansion" data-source="ZEXO" data-version="1.20" data-category="Survival"><div class="cover"><span class="pixel-mob"></span></div><div><h3>Survival Expansion</h3><p>Sample survival gameplay add-on.</p><div class="meta">Bedrock · 1.20 · ZEXO</div><div class="actions"><span class="tag">SURVIVAL</span><button class="btn small" onclick="detail('Survival Expansion')">Details</button></div></div></article>
 <article class="contentcard item" data-kind="Modpacks" data-name="skyblock adventure pack" data-source="ZEXO" data-version="1.20" data-category="Survival"><div class="cover">🏝️</div><div><h3>Skyblock Adventure</h3><p>Sample modpack entry for survival fans.</p><div class="meta">Bedrock · 1.20 · ZEXO</div><div class="actions"><span class="tag">SURVIVAL</span><button class="btn small" onclick="detail('Skyblock Adventure')">Details</button></div></div></article>
 <article class="contentcard item" data-kind="Modpacks" data-name="builder starter pack" data-source="CurseForge" data-version="1.21" data-category="Building"><div class="cover">🧰</div><div><h3>Builder Starter Pack</h3><p>Sample collection for creative builds.</p><div class="meta">Bedrock · 1.21 · CurseForge</div><div class="actions"><span class="tag">BUILDING</span><button class="btn small" onclick="detail('Builder Starter Pack')">Details</button></div></div></article>
 <article class="contentcard item" data-kind="Resource packs" data-name="smooth ui pack" data-source="Modrinth" data-version="1.21" data-category="Visual"><div class="cover">✨</div><div><h3>Smooth UI Pack</h3><p>Sample visual resource pack listing.</p><div class="meta">Bedrock · 1.21 · Modrinth</div><div class="actions"><span class="tag">VISUAL</span><button class="btn small" onclick="detail('Smooth UI Pack')">Details</button></div></div></article>
@@ -152,7 +217,7 @@ body{background:#0e0e0e;font-family:'Space Grotesk',sans-serif}
 </section>
 <section class="page" id="skins" hidden><div class="sectionhead"><div><div class="eyebrow">CHARACTER CUSTOMIZATION</div><h2>Skin studio</h2></div><span class="results">Preview</span></div><div class="skinlayout"><div class="preview"><div class="avatar" id="avatar">🧑🏻‍🌾</div><div class="pose"><button onclick="setPose('🧍🏻')">Standing</button><button onclick="setPose('🚶🏻')">Walking</button><button onclick="setPose('🙋🏻')">Waving</button></div></div><div class="skinpanel"><div class="eyebrow">YOUR CHARACTER</div><h3>Make it yours</h3><p>Choose a preview style or upload a skin image. Full 3D Bedrock skin rendering and account sync are not connected yet.</p><div class="filters"><button class="chip active" data-skin="🧑🏻‍🌾">Classic</button><button class="chip" data-skin="🧑🏽‍🚀">Explorer</button><button class="chip" data-skin="🧙🏻">Mage</button></div><label class="btn small" for="skinFile">＋ Choose skin image</label><input id="skinFile" type="file" accept="image/png" hidden><div class="eyebrow" style="margin-top:18px">MY SKINS</div><div class="skincollection"><div class="skinitem">🧑🏻‍🌾<small>Classic</small></div><div class="skinitem">🧑🏽‍🚀<small>Explorer</small></div><div class="skinitem">＋<small>New skin</small></div></div></div></div></section>
 <section class="page" id="shop" hidden><div class="eyebrow">ZEXO STORE</div><h2>Shop</h2><p class="muted">Discover creator packs, featured content and community collections. Store checkout is not enabled in this preview.</p><div class="cards"><article class="contentcard"><div class="cover">🎁</div><div><h3>Featured packs</h3><p>Curated community collections.</p></div></article><article class="contentcard"><div class="cover">🏆</div><div><h3>Creator rewards</h3><p>Creator program coming soon.</p></div></article></div></section>
-<section class="page" id="servers" hidden><div class="eyebrow">MULTIPLAYER DIRECTORY</div><h2>Play with friends</h2><p class="muted">Find Bedrock communities. Server addresses and live player counts must be verified before they are published.</p><div class="serverlist"><div class="server"><div class="servericon">🌞</div><div><strong>Best Network</strong><small>Example server card</small></div><span class="tag">FEATURED</span></div><div class="server"><div class="servericon">🌌</div><div><strong>Survival Realm</strong><small>Example server card</small></div><span class="tag">SURVIVAL</span></div><div class="server"><div class="servericon">🧱</div><div><strong>Creative Hub</strong><small>Example server card</small></div><span class="tag">CREATIVE</span></div></div></section>
+<section class="page" id="servers" hidden><div class="eyebrow">MULTIPLAYER DIRECTORY</div><h2>Play with friends</h2><p class="muted">Find Bedrock communities. Server addresses and live player counts must be verified before they are published.</p><div class="serverlist"><div class="server"><div class="servericon"><span class="pixel-sun"></span></div><div><strong>Best Network</strong><small>Example server card</small></div><span class="tag">FEATURED</span></div><div class="server"><div class="servericon"><span class="pixel-portal"></span></div><div><strong>Survival Realm</strong><small>Example server card</small></div><span class="tag">SURVIVAL</span></div><div class="server"><div class="servericon"><span class="pixel-block"></span></div><div><strong>Creative Hub</strong><small>Example server card</small></div><span class="tag">CREATIVE</span></div></div></section>
 <section class="page" id="more" hidden><div class="eyebrow">YOUR ZEXO SPACE</div><h2>More</h2><p class="muted">Your profile and creator tools in one place.</p><div class="moregrid"><div class="moretile"><span>👤</span>Profile<small class="muted">Account settings</small></div><div class="moretile"><span>🌐</span>Servers<small class="muted">Find communities</small></div><div class="moretile"><span>🖥️</span>Hosting<small class="muted">Game server hosting</small></div><div class="moretile"><span>🏆</span>Dashboard<small class="muted">Creator workspace</small></div><div class="moretile"><span>📦</span>Modpack codes<small class="muted">Share collections</small></div><div class="moretile"><span>⚙️</span>Settings<small class="muted">Preferences</small></div></div><p class="muted" style="margin-top:15px">Sign-in, creator dashboard, hosting and rewards require secure backend services and are not active yet.</p></section>
 <footer class="footer">© <span id="year"></span> ZEXO · Unofficial Minecraft Bedrock community project. Not affiliated with Mojang or Microsoft.</footer>
 </main>
