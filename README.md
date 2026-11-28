@@ -1,6 +1,6 @@
 # ZEXO — Minecraft Bedrock Hub
 
-A mobile-first Minecraft Bedrock community platform inspired by the supplied app reference video.
+A mobile-first Minecraft Bedrock community platform.
 
 ## Current interface
 - Home dashboard with Shop, My Skin, Play with Friends and Mods shortcuts
@@ -11,14 +11,18 @@ A mobile-first Minecraft Bedrock community platform inspired by the supplied app
 - Shop, multiplayer directory and More/dashboard sections
 - Responsive desktop layout and fixed mobile bottom navigation
 
-## Development
-This is currently a front-end preview. Sample catalog cards and server entries are clearly marked as examples; verified downloads, sign-in, creator uploads, live server data, checkout and 3D skin rendering still need backend implementation.
-
-## Hosting
-## Cloudflare Worker
+## Cloudflare deployment
+- Live Worker: https://zexo.zentroofficer.workers.dev
 - Worker name: `zexo`
-- Public endpoint: `https://zexo.zentroofficer.workers.dev`
-- `wrangler.toml` configures the existing D1 database (`DB`) and R2 bucket (`FILES`).
-- `src/worker.js` serves `/api/health` and `/api/mods`, then falls back to static assets.
-- The build copies `index.html` into `public/`; Cloudflare Workers Builds should use `npm run build` as the build command and `npm run deploy` as the deploy command.
-- Connect the existing Worker to this repository in Cloudflare: Worker → Settings → Builds → Connect. Select `zexo18/zexo` and the `main` branch. Confirm the build/deploy settings before saving.
+- Main source: `src/worker.js`
+- The Worker serves the current `index.html` interface and exposes `/api/health` and `/api/mods`.
+- D1 binding: `DB` → `zexo-db`
+- R2 binding: `FILES` → `zexo-files`
+- Current deployed version was uploaded to the existing Worker from the GitHub `main` branch source.
+
+## Development and feature status
+- The current UI is a front-end experience; sample catalog cards and server entries are examples.
+- The health route checks the API and D1 connection.
+- The mods route reads published catalog records from D1.
+- Sign-in, creator uploads, moderation, verified downloads, live server data, checkout, user coin balances and 3D skin rendering are not implemented yet.
+- Do not store secrets in this repository. Add authentication and server-side authorization before enabling creator/admin actions.
