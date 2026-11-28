@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17191c">
-<meta name="description" content="ZEXO — discover Minecraft Bedrock add-ons, modpacks, resource packs, skins and servers.">
+<meta name="description" content="ZEXO — discover Minecraft Bedrock texture packs and add-ons.">
 <title>ZEXO — Minecraft Bedrock Hub</title>
 <style>
 :root{color-scheme:dark;--bg:#17191c;--panel:#22252a;--panel2:#2b2f35;--line:#383d44;--green:#59d34b;--lime:#9af47d;--muted:#a5abb2;--white:#f7f8f5;--shadow:4px 4px 0 #0d0f10}
@@ -278,6 +278,155 @@ input.search{border-radius:0}
 .contentcard.item h3{color:#f4ffeF;text-shadow:2px 2px #101610}
 .contentcard.item .tag{box-shadow:inset 0 2px 0 #ffffff20,inset 0 -3px 0 #0005,2px 3px 0 #101610}
 @media(max-width:700px){.contentcard.item{padding:10px;box-shadow:inset 0 3px 0 #ffffff20,inset 0 -5px 0 #090d0b,4px 6px 0 #080b09!important}}
+
+/* ZEXO pixel-panel visual system — based on the supplied mobile references */
+:root{
+  --bg:#171717;--panel:#202124;--panel2:#26282b;--line:#34373a;
+  --green:#62d64d;--lime:#a1f58a;--white:#fff;--muted:#b7b7b7;
+}
+body{background:#171717;color:#fff;font-family:Inter,Arial,sans-serif}
+.top{background:#111!important;border:0!important;height:62px!important}
+.brand{font-weight:1000;letter-spacing:1.4px}
+.brandmark{background:#63d64e!important;box-shadow:4px 4px 0 #245e25!important}
+.page{padding-top:20px}
+.sectionhead{align-items:center;margin:8px 0 16px}
+.sectionhead h2,.page>h2{font-size:clamp(25px,5vw,32px);font-weight:1000;letter-spacing:-.6px}
+.eyebrow{color:#91ec79;letter-spacing:1.1px}
+.muted,.results{color:#b8b8b8}
+
+/* Cut-corner panels and pixel-depth shadows */
+.feature-pack,.texture-card,.contentcard.item,.shop-hero,.coin-card,.shop-item,
+.more-hero,.more-tile,.more-links{
+  border:3px solid #303337!important;border-radius:0!important;
+  background:#202124!important;
+  clip-path:polygon(0 10px,10px 10px,10px 0,calc(100% - 10px) 0,calc(100% - 10px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 10px) calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 10px),0 calc(100% - 10px));
+  filter:drop-shadow(0 5px 0 #090a0b) drop-shadow(0 8px 0 #0d0e0f);
+}
+.feature-pack{margin:16px 0 22px;background:#222!important;grid-template-columns:1fr 1fr}
+.feature-art{min-height:230px;background:repeating-conic-gradient(from 0deg at 50% 50%,#379a29 0deg 15deg,#246e20 15deg 30deg)!important;position:relative}
+.feature-art:before{content:"";position:absolute;inset:9px;border:4px solid #75d65d;opacity:.75}
+.feature-art:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 45%,#ffffff12 46% 50%,transparent 51%)}
+.feature-info{padding:20px;align-items:flex-start;justify-content:center}
+.feature-info h1{font-family:Inter,Arial,sans-serif;font-weight:1000;line-height:1.08;text-shadow:3px 3px #090909}
+.feature-info p{font-size:13px;color:#d0d0d0}
+.tag{background:#254d27;color:#b4ff9d;padding:4px 8px;font-weight:900;letter-spacing:.35px}
+.btn,.chip,.select{
+  border:3px solid #4a4e51!important;border-radius:0!important;
+  box-shadow:inset 0 3px 0 #ffffff22,inset 0 -5px 0 #0005,4px 5px 0 #090a0b!important;
+  font-weight:950;transition:transform .1s ease,filter .1s ease!important
+}
+.btn{background:#5fcf49!important;color:#10200e!important;border-color:#8be776!important}
+.btn.ghost,.chip:not(.active),.select{background:#282a2d!important;color:#fff!important}
+.chip.active{background:#62d64d!important;color:#10200e!important;border-color:#92ec7b!important}
+.btn:hover,.chip:hover{filter:brightness(1.12);transform:translate(-1px,-2px)}
+.btn:active,.chip:active{transform:translate(3px,4px)!important;box-shadow:inset 0 2px 0 #0005,1px 1px 0 #080909!important}
+button:disabled{opacity:.5!important;filter:grayscale(.35)}
+.search{background:#101113!important;border:3px solid #35383b!important;padding:14px!important;box-shadow:inset 0 3px 0 #0005,4px 5px 0 #090a0b!important}
+.searchrow{margin:14px 0 18px}
+.filters{gap:8px;margin:12px 0 16px}
+.catalogbar{margin-top:6px}
+.catalogcards{gap:15px}
+.contentcard.item{
+  background:#202124!important;padding:13px!important;
+  border-color:#33363a!important;
+  box-shadow:inset 0 4px 0 #ffffff0d,inset 0 -6px 0 #090a0b,5px 7px 0 #090a0b!important;
+  transition:transform .12s ease,filter .12s ease!important;
+}
+.contentcard.item:hover{transform:translateY(-3px);filter:brightness(1.08)}
+.contentcard.item .addon-art{
+  min-height:92px;border:3px solid #30363a!important;
+  box-shadow:inset 0 3px 0 #ffffff22,inset 0 -5px 0 #0006,3px 4px 0 #090a0b!important;
+}
+.contentcard.item h3{font-weight:1000;font-size:15px;text-shadow:2px 2px #080808}
+.contentcard.item p{font-size:12px;line-height:1.4;color:#d2d2d2}
+.contentcard.item .btn.small{padding:7px 10px}
+
+/* Texture cards use the same framed, raised block treatment */
+.texture-grid{gap:14px}
+.texture-card{overflow:hidden}
+.texture-art{height:132px;border-bottom:3px solid #34373a}
+.texture-info{padding:13px}
+.texture-info h3{font-weight:1000;font-size:15px;margin:0 0 5px}
+.texture-info p{font-size:11px;color:#c4c4c4;margin:0 0 9px}
+
+/* Store: bold inventory panels, with no fake checkout affordance */
+.shop-hero{padding:20px!important;background:linear-gradient(135deg,#242629,#1c1e20)!important}
+.shop-hero h2,.more-hero h2{font-family:Inter,Arial,sans-serif;font-size:29px;font-weight:1000}
+.coin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:15px 0 24px}
+.coin-card{min-width:0;padding:15px 10px!important;gap:11px}
+.coin-card.featured{outline:3px solid #65d84e}
+.coin-card strong{font-family:Inter,Arial,sans-serif;font-size:18px;color:#9bf184}
+.coin-card .btn{width:100%;font-size:10px;padding:9px 5px}
+.coin-stack{width:72px;height:70px;background:radial-gradient(circle at 48% 35%,#ff8ba1 0 9%,transparent 10%),repeating-conic-gradient(#e33f67 0 25%,#a91f43 0 50%) 0 0/16px 16px;border:4px solid #5b182b;box-shadow:4px 5px 0 #090a0b;clip-path:polygon(20% 0,80% 0,100% 20%,100% 80%,80% 100%,20% 100%,0 80%,0 20%)}
+.shop-items{display:grid;gap:12px}
+.shop-item{padding:12px!important;display:grid;grid-template-columns:78px 1fr auto;align-items:center;gap:13px}
+.shop-item h3{margin:0 0 4px;font-size:14px}
+.shop-item p{margin:0 0 8px;color:#c6c6c6;font-size:11px}
+.shop-art{height:70px;border:3px solid #404448;box-shadow:3px 4px 0 #090a0b;background:repeating-conic-gradient(#31782b 0 25%,#1d501e 0 50%) 0 0/14px 14px}
+.shop-art.premium{background:repeating-conic-gradient(#8b5923 0 25%,#603916 0 50%) 0 0/14px 14px}
+
+/* More page: colored pixel banners and dark utility tiles */
+.more-hero{padding:18px!important;background:#202124!important}
+.more-profile{background:#292b2e;border:2px solid #383b3f;padding:12px;margin-top:14px;display:flex;align-items:center;gap:12px}
+.profile-block{width:56px;height:56px;background:repeating-conic-gradient(#8bd36b 0 25%,#4e9b43 0 50%) 0 0/14px 14px;border:3px solid #a6e98d;flex:none}
+.more-profile strong{display:block;font-size:16px}
+.more-profile small{display:block;color:#bcbcbc;font-size:11px}
+.more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.more-tile{
+  min-height:142px;padding:14px!important;text-align:left;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;
+  position:relative;overflow:hidden;border-color:#303337!important;
+  color:#fff!important;box-shadow:inset 0 -7px 0 #0005,4px 6px 0 #090a0b!important;
+}
+.more-tile:before{content:"";position:absolute;left:0;right:0;top:0;height:54px;opacity:.85;background:repeating-conic-gradient(from 0deg at 50% 50%,#ffffff28 0deg 15deg,#00000008 15deg 30deg)}
+.more-tile.blue{background:#174f7d!important}
+.more-tile.orange{background:#96570f!important}
+.more-tile.green{background:#215b2a!important}
+.more-tile.purple{background:#781b37!important}
+.more-tile .tile-block{position:relative;width:38px;height:38px;margin:0 0 12px;background:linear-gradient(135deg,#b3f29a 0 25%,#65c84d 25% 70%,#2b7e2a 70%);border:3px solid #1a261a;box-shadow:3px 4px 0 #101010}
+.more-tile strong{font-size:17px;text-shadow:2px 2px #101010}
+.more-tile small{font-size:11px;color:#f0f0f0;opacity:.95}
+.more-links{margin-top:12px;background:#202124!important}
+.more-links button{padding:15px!important;border:0!important;border-bottom:2px solid #34373a!important;background:transparent!important;color:#fff!important;text-align:left}
+.more-links button span{color:#8ded74}
+.version-row{color:#b3b3b3}
+
+/* Bottom navigation: active destination becomes a raised green pixel tab */
+.bottom{background:#111!important;border-top:2px solid #303236!important;padding:9px 5px calc(9px + env(safe-area-inset-bottom))!important}
+.bottom a{min-width:58px;min-height:48px;padding:5px 8px!important;color:#d0d0d0!important;font-size:10px!important;font-weight:900!important}
+.bottom a span{font-size:21px!important}
+.bottom a.active{
+  color:#10200e!important;background:#64d94d!important;
+  outline:3px solid #91ed77;box-shadow:inset 0 3px 0 #ffffff55,inset 0 -5px 0 #266f22,4px 5px 0 #090a0b!important;
+  transform:translateY(-7px)
+}
+.footer{padding-bottom:110px}
+@media(max-width:700px){
+  .app{padding-left:16px;padding-right:16px}
+  .top{height:58px!important}
+  .feature-pack{grid-template-columns:1fr}
+  .feature-art{min-height:135px}
+  .feature-info{padding:16px}
+  .texture-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .texture-art{height:100px}
+  .catalogcards{grid-template-columns:1fr}
+  .contentcard.item{grid-template-columns:82px 1fr!important;gap:12px!important}
+  .contentcard.item .addon-art{width:82px;min-height:86px}
+  .coin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .coin-card:last-child{grid-column:1/-1}
+  .shop-item{grid-template-columns:62px 1fr;gap:10px}
+  .shop-item>strong{grid-column:2}
+  .more-grid{gap:12px}
+  .more-tile{min-height:134px}
+  .bottom{display:flex!important;position:fixed;left:0;right:0;bottom:0;z-index:50;justify-content:space-around;align-items:center}
+}
+@media(max-width:380px){
+  .app{padding-left:12px;padding-right:12px}
+  .texture-grid{grid-template-columns:1fr}
+  .more-tile{min-height:120px;padding:10px!important}
+  .bottom a{min-width:50px;padding:4px!important}
+}
+
 </style>
 </head>
 <body>
@@ -307,22 +456,20 @@ input.search{border-radius:0}
 <article class="contentcard item" data-name="wild foxes" data-source="ZEXO" data-version="1.20" data-category="Adventure"><div class="addon-art fox"></div><div><h3>Wild Foxes</h3><p>Bring new wildlife to forest biomes.</p><div class="meta">Bedrock · 1.20 · ZEXO</div><div class="actions"><span class="tag">MOBS</span><button class="btn small" onclick="detail('Wild Foxes')">DETAILS</button></div></div></article>
 <article class="contentcard item" data-name="mini machines" data-source="CurseForge" data-version="1.21" data-category="Building"><div class="addon-art machine"></div><div><h3>Mini Machines</h3><p>Compact gadgets for creative builds.</p><div class="meta">Bedrock · 1.21 · CurseForge</div><div class="actions"><span class="tag">BUILDING</span><button class="btn small" onclick="detail('Mini Machines')">DETAILS</button></div></div></article>
 </div><div class="empty" id="empty" hidden>No add-ons match these filters.</div><p class="muted">Example listings for the design preview. Download files and verified publisher links are not connected yet.</p>
-</section><section class="page" id="shop" hidden><div class="eyebrow">ZEXO STORE</div><h2>Shop</h2><p class="muted">Discover creator packs, featured content and community collections. Store checkout is not enabled in this preview.</p><div class="cards"><article class="contentcard"><div class="cover">🎁</div><div><h3>Featured packs</h3><p>Curated community collections.</p></div></article><article class="contentcard"><div class="cover">🏆</div><div><h3>Creator rewards</h3><p>Creator program coming soon.</p></div></article></div></section>
-<section class="page" id="shop" hidden>
+</section><section class="page" id="shop" hidden>
 <div class="shop-hero"><div class="eyebrow">ZEXO MARKETPLACE</div><h2>Shop</h2><p>Support creators and discover special Bedrock content.</p><div class="coin-balance"><div><small>YOUR ZEXO COINS</small><strong>--</strong><span>Balance unavailable until accounts are enabled</span></div><div class="coin-block"></div></div></div>
 <div class="sectionhead"><div><div class="eyebrow">COIN STORE</div><h2>Choose a coin pack</h2></div></div>
 <div class="coin-grid"><article class="coin-card"><div class="coin-stack"></div><h3>Starter</h3><strong>100 Coins</strong><p>For your first creator item</p><button class="btn" disabled>COMING SOON</button></article><article class="coin-card featured"><span class="tag">POPULAR</span><div class="coin-stack"></div><h3>Builder</h3><strong>500 Coins</strong><p>More room for your collection</p><button class="btn" disabled>COMING SOON</button></article><article class="coin-card"><div class="coin-stack"></div><h3>Master</h3><strong>1,200 Coins</strong><p>For dedicated Bedrock fans</p><button class="btn" disabled>COMING SOON</button></article></div>
 <div class="sectionhead"><div><div class="eyebrow">CREATOR MARKET</div><h2>Featured items</h2></div></div>
 <div class="shop-items"><article class="shop-item"><div class="shop-art bundle"></div><div><h3>Starter Bundle</h3><p>A curated set of creator content.</p><span class="tag">BUNDLE</span></div><strong>-- Coins</strong></article><article class="shop-item"><div class="shop-art premium"></div><div><h3>Creator Pass</h3><p>Premium community collection.</p><span class="tag">FEATURED</span></div><strong>-- Coins</strong></article></div>
 <p class="muted">Purchases and coin balances are design previews only. Checkout is not enabled.</p>
-</section><section class="page" id="more" hidden><div class="eyebrow">YOUR ZEXO SPACE</div><h2>More</h2><p class="muted">Your profile and creator tools in one place.</p><div class="moregrid"><div class="moretile"><span>👤</span>Profile<small class="muted">Account settings</small></div><div class="moretile"><span>🌐</span>Servers<small class="muted">Find communities</small></div><div class="moretile"><span>🖥️</span>Hosting<small class="muted">Game server hosting</small></div><div class="moretile"><span>🏆</span>Dashboard<small class="muted">Creator workspace</small></div><div class="moretile"><span>📦</span>Modpack codes<small class="muted">Share collections</small></div><div class="moretile"><span>⚙️</span>Settings<small class="muted">Preferences</small></div></div><p class="muted" style="margin-top:15px">Sign-in, creator dashboard, hosting and rewards require secure backend services and are not active yet.</p></section>
-<section class="page" id="more" hidden>
+</section><section class="page" id="more" hidden>
 <div class="more-hero"><div class="eyebrow">ZEXO CONTROL ROOM</div><h2>More</h2><p>Manage your account and explore ZEXO services.</p><div class="more-profile"><div class="profile-block"></div><div><strong>Guest Player</strong><small>Sign in to sync your ZEXO activity</small></div><button class="btn small" disabled>SIGN IN SOON</button></div></div>
 <div class="sectionhead"><div><div class="eyebrow">YOUR SPACE</div><h2>Account</h2></div></div>
 <div class="more-grid">
 <button class="more-tile blue" onclick="alert('Account features are coming soon.')"><span class="tile-block"></span><strong>Profile</strong><small>Account details and saved items</small></button>
 <button class="more-tile orange" onclick="alert('Settings are coming soon.')"><span class="tile-block"></span><strong>Settings</strong><small>App preferences and language</small></button>
-<button class="more-tile green" onclick="showPage('servers')"><span class="tile-block"></span><strong>Servers</strong><small>Find Bedrock communities</small></button>
+<button class="more-tile green" onclick="alert('Server discovery is coming soon.')"><span class="tile-block"></span><strong>Servers</strong><small>Find Bedrock communities</small></button>
 <button class="more-tile purple" onclick="alert('Creator tools are coming soon.')"><span class="tile-block"></span><strong>Creator studio</strong><small>Manage your uploads</small></button>
 </div>
 <div class="sectionhead"><div><div class="eyebrow">ZEXO SERVICES</div><h2>Help & information</h2></div></div>
@@ -331,7 +478,7 @@ input.search{border-radius:0}
 </main>
 <nav class="bottom app"><a href="#home" data-page="home" class="active"><span>⌂</span>Play</a><a href="#catalog" data-page="catalog"><span>▦</span>Catalog</a><a href="#shop" data-page="shop"><span>▣</span>Shop</a><a href="#more" data-page="more"><span>☰</span>More</a></nav>
 <script>
-const pages=['home','catalog','shop','servers','more'];
+const pages=['home','catalog','shop','more'];
 function showPage(id){pages.forEach(p=>document.getElementById(p).hidden=p!==id);document.querySelectorAll('[data-page]').forEach(a=>a.classList.toggle('active',a.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='catalog')filterCatalog();}
 document.querySelectorAll('[data-page]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showPage(a.dataset.page)}));
 function detail(name){alert(name+' is a preview listing. A verified download file and details page have not been connected yet.');}
